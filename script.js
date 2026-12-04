@@ -64,7 +64,7 @@ const PORTFOLIO_DATA = {
     gundam: {
       // ============ GUNDAM PICTURE ============
      
-      videoUrl: "gundammm.mp4",
+      videoUrl: "./gundammm.mp4",
 posterUrl: "c:\Users\Admin\Desktop\Website\gundammm.mp4",
       featuredKit: "Barbartos Wolf Technology and Bai qi Motor Nuclear",
       grade: "1/100",
@@ -80,7 +80,7 @@ posterUrl: "c:\Users\Admin\Desktop\Website\gundammm.mp4",
       deadliftPR: "Tricep pushdown",
       // ============ GYM VIDEO ============
     
-      videoUrl: "gym.mp4",
+      videoUrl: "./gym.mp4",
       posterUrl: "./assets/images/gym.svg",
       notes:
         "Stressed???? Just lift and be consistent.A bad workout is better than no workouts"
@@ -91,7 +91,7 @@ posterUrl: "c:\Users\Admin\Desktop\Website\gundammm.mp4",
       favoriteTitles: "CODM,MLBB,TEKKEN,MUDRUNNER",
       // ============ GAMING VIDEO ============
    
-      videoUrl: "gaming.mp4",
+      videoUrl: "./gaming.mp4",
       posterUrl: "./assets/images/gaming.svg",
       notes:
         "Play to enjoy not always to win"
