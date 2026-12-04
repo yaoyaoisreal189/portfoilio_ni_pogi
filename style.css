@@ -1,0 +1,245 @@
+/* ===== Portfolio styles ===== */
+:root {
+  --bg-void: #070709;
+  --bg-panel: #0e0e13;
+  --red-primary: #ff2a2a;
+  --red-crimson: #d90429;
+  --red-glow: rgba(255, 42, 42, 0.45);
+  --text-main: #f3f4f6;
+  --border-hud: rgba(255, 42, 42, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-void);
+  color: var(--text-main);
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+  #tactical-cursor {
+    display: none !important;
+  }
+}
+
+.font-orbitron { font-family: 'Orbitron', sans-serif; }
+.font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+/* Clean Solid Pitch-Black Background (No Grids, Glows, or Scanlines) */
+.tactical-bg {
+  background-color: #070709;
+}
+
+/* Crisp Solid HUD Card Styling */
+.hud-panel {
+  background-color: #0f0f13;
+  border: 1px solid var(--border-hud);
+  position: relative;
+}
+
+.hud-corner::before,
+.hud-corner::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--red-primary);
+  border-style: solid;
+  pointer-events: none;
+}
+.hud-corner::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.hud-corner::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Custom Crosshair Cursor */
+#tactical-cursor {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s ease-out;
+}
+
+#tactical-cursor.firing {
+  transform: translate(-50%, -50%) scale(1.45) rotate(45deg);
+}
+
+/* Shooting Target Shatter Animation */
+@keyframes targetShatter {
+  0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+  25% { transform: scale(1.12); filter: brightness(2.2); }
+  100% { transform: scale(0.2) rotate(18deg); opacity: 0; }
+}
+
+.target-destroyed {
+  animation: targetShatter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+/* Muzzle Flash Overlay */
+#muzzle-flash {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(255, 42, 42, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 90;
+  transition: opacity 0.08s ease-out;
+}
+
+/* Background slots (set from BACKGROUNDS in the script) */
+#shooting-intro, #main-hud {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+#main-hud { background-attachment: fixed; }
+
+/* Crosshair parts */
+#tactical-cursor { opacity: 0; transition: opacity 0.15s; }
+#tactical-cursor.visible { opacity: 1; }
+#cursor-ring { transform-origin: 20px 20px; transition: transform 0.15s ease-out; }
+#tactical-cursor.hovering #cursor-ring { transform: scale(0.7) rotate(45deg); }
+#tactical-cursor.hovering * { stroke: #ffffff; }
+#tactical-cursor.hovering circle[r="2.2"] { fill: #ffffff; }
+.click-ripple {
+  position: fixed; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+  border: 2px solid #ff2a2a; border-radius: 9999px; pointer-events: none; z-index: 9998;
+  animation: ripple 0.45s ease-out forwards;
+}
+@keyframes ripple { to { transform: scale(3.2); opacity: 0; } }
+
+/* ===== TEXT EFFECTS ===== */
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after {
+  content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  overflow: hidden; pointer-events: none; opacity: 0; white-space: inherit;
+}
+.glitch::before { color: #ff2a2a; animation: glitchA 3.4s infinite steps(1); }
+.glitch::after  { color: #22d3ee; animation: glitchB 3.4s infinite steps(1); }
+@keyframes glitchA {
+  0%, 90%, 100% { opacity: 0; transform: none; }
+  91% { opacity: .9; transform: translate(-4px, 1px); clip-path: inset(12% 0 58% 0); }
+  94% { opacity: .9; transform: translate(3px, -1px); clip-path: inset(60% 0 8% 0); }
+  97% { opacity: .9; transform: translate(-2px, 0); clip-path: inset(35% 0 35% 0); }
+}
+@keyframes glitchB {
+  0%, 91%, 100% { opacity: 0; transform: none; }
+  92% { opacity: .85; transform: translate(4px, -1px); clip-path: inset(50% 0 20% 0); }
+  95% { opacity: .85; transform: translate(-3px, 1px); clip-path: inset(5% 0 70% 0); }
+  98% { opacity: .85; transform: translate(2px, 0); clip-path: inset(70% 0 5% 0); }
+}
+.type-caret > span:first-child::after {
+  content: "\258C"; color: #ff2a2a; margin-left: 1px; animation: caretBlink .7s steps(1) infinite;
+}
+@keyframes caretBlink { 50% { opacity: 0; } }
+.fx-in { animation: fxIn .5s ease-out both; }
+@keyframes fxIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.fx-flicker { animation: fxFlicker 2.6s infinite; }
+@keyframes fxFlicker {
+  0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; }
+  20%, 63% { opacity: .35; }
+}
+.float-text {
+  position: fixed; pointer-events: none; z-index: 9997; font-family: 'Orbitron', sans-serif;
+  font-weight: 900; letter-spacing: .08em; text-shadow: 0 0 10px currentColor;
+  transform: translate(-50%, -50%); animation: floatUp .95s ease-out forwards;
+}
+@keyframes floatUp {
+  0% { opacity: 0; transform: translate(-50%, -30%) scale(.6); }
+  15% { opacity: 1; transform: translate(-50%, -80%) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -260%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before, .glitch::after, .fx-flicker { animation: none; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #d90429;
+  border-radius: 9999px;
+}
+
+/* Active Navigation & Tabs */
+.nav-btn.active {
+  background-color: rgba(217, 4, 41, 0.25);
+  border-color: #ff2a2a;
+  color: #ffffff;
+  box-shadow: inset 3px 0 0 #ff2a2a;
+}
+
+.hobby-tab.active {
+  background: #d90429;
+  color: #ffffff;
+  border-color: #ff2a2a;
+}
+
+/* ===== PROFILE PICTURE ZOOM ===== */
+.profile-frame { cursor: none; }
+.profile-zoom {
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
+  will-change: transform;
+}
+/* zoom in when the mouse is over the picture (change 1.18 for more/less zoom) */
+.profile-frame:hover .profile-zoom { transform: scale(1.18); filter: brightness(1.08) contrast(1.05); }
+/* zoom-in entrance when the portfolio first appears */
+.profile-zoom { animation: profileZoomIn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes profileZoomIn {
+  from { transform: scale(1.5); filter: blur(6px) brightness(1.6); opacity: 0; }
+  to   { transform: scale(1);   filter: none;                     opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-zoom { animation: none; transition: none; }
+}
+
+/* ===== VIDEO SLOTS (gym / gaming) ===== */
+.video-missing {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 6px; text-align: center; padding: 12px; pointer-events: none;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #a1a1aa;
+  background: rgba(10, 10, 14, 0.85);
+}
+.video-missing strong { font-family: 'Orbitron', sans-serif; color: #ff2a2a; letter-spacing: .15em; font-size: 13px; }
+
+/* ===== CERTIFICATE EXPAND ===== */
+:root { --fx-css: 1; }
+.cert-img { cursor: pointer; }
+.cert-backdrop {
+  position: fixed; inset: 0; z-index: 85; background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px); transition: background 0.45s ease, backdrop-filter 0.45s ease;
+}
+.cert-backdrop.show { background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(4px); }
+.cert-expanded {
+  position: fixed; z-index: 86; object-fit: cover; border: 2px solid #ff2a2a; border-radius: 10px;
+  box-shadow: 0 0 40px rgba(255, 42, 42, 0.45);
+  transition: left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+              width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
